@@ -1,0 +1,45 @@
+@use '../abstracts' as *;
+
+@layer layout {
+  .container {
+    width: 100%;
+    max-width: $container-max-width;
+    margin-inline: auto;
+    padding-inline: 20px;
+
+    @include mq('md') {
+      padding-inline: 72px;
+    }
+
+    @include mq('lg') {
+      padding-inline: 120px;
+    }
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+
+    @include mq('md') {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      column-gap: 24px;
+    }
+
+    @include mq('lg') {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  .section {
+    margin-top: var(--section-gap);
+  }
+
+  .hero + .section {
+    margin-top: 64px;
+
+    @include mq('md') {
+      margin-top: var(--section-gap);
+    }
+  }
+}

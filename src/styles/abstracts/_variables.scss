@@ -1,0 +1,25 @@
+$color-text: #292929;
+$color-white: #fff;
+$color-field: #f8f8fa;
+$color-field-border-hover: #d5d7de;
+$color-pressed: #111;
+$color-placeholder: #7e7e83;
+$color-contact-value: #3e3e3e;
+$color-contact-label: #9fadc2;
+$color-menu-bg: #e8eff9;
+$color-error: #d32f2f;
+$font-family-base:
+  'Inter',
+  -apple-system,
+  blinkmacsystemfont,
+  'Segoe UI',
+  roboto,
+  helvetica,
+  arial,
+  sans-serif;
+
+$breakpoints: (
+  'md': 744px,
+  'lg': 1260px,
+);
+$container-max-width: 1260px;
