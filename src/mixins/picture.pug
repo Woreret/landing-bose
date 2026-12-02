@@ -1,0 +1,42 @@
+-
+  const pictureSizes = {
+    hero: { widths: [640, 1280, 2520], width: 2520, height: 1440, sizes: '100vw' },
+    banner: { widths: [640, 1280, 2520], width: 2520, height: 912, sizes: '100vw' },
+    wide: {
+      widths: [672, 1344],
+      width: 1344,
+      height: 648,
+      sizes: '(min-width: 1260px) 672px, (min-width: 744px) 392px, 130px'
+    },
+    square: {
+      widths: [324, 648],
+      width: 648,
+      height: 648,
+      sizes: '(min-width: 1260px) 324px, (min-width: 744px) 184px, 130px'
+    },
+    product: {
+      widths: [324, 648],
+      width: 648,
+      height: 648,
+      sizes: '(min-width: 1260px) 324px, (min-width: 744px) 392px, 280px'
+    }
+  };
+  const pictureSrcset = (name, ext, widths) => widths.map((w) => `/src/assets/images/${name}-${w}.${ext} ${w}w`).join(', ');
+
+mixin picture(name, alt, preset, opts = {})
+  - const p = pictureSizes[preset];
+  - const { cls, loading = 'lazy', fetchpriority } = opts;
+  picture
+    source(type='image/avif', srcset=pictureSrcset(name, 'avif', p.widths), sizes=p.sizes)
+    source(type='image/webp', srcset=pictureSrcset(name, 'webp', p.widths), sizes=p.sizes)
+    img(
+      class=cls,
+      src=`/src/assets/images/${name}-${p.widths[p.widths.length - 1]}.jpg`,
+      srcset=pictureSrcset(name, 'jpg', p.widths),
+      sizes=p.sizes,
+      alt=alt,
+      loading=loading,
+      fetchpriority=fetchpriority,
+      width=p.width,
+      height=p.height
+    )

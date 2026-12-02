@@ -1,0 +1,24 @@
+doctype html
+html(lang='en')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title Bose | Headphones, earbuds and speakers
+    meta(
+      name='description',
+      content='Bose headphones, earbuds, portable Bluetooth speakers and audio sunglasses. Free 2-day shipping and a 90-day risk-free trial when you buy direct.'
+    )
+    link(rel='icon', href='data:,')
+    link(rel='stylesheet', href='/src/styles/main.scss')
+  body#top
+    include ../mixins/index.pug
+
+    block data
+      include ../data/nav.pug
+      include ../data/products.pug
+      include ../data/categories.pug
+      include ../data/benefits.pug
+
+    input#menu-toggle.menu-toggle(type='checkbox', aria-label='Toggle menu')
+    include ../components/menu.pug
+    block content
