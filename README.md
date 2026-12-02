@@ -96,10 +96,14 @@ BEM: `block`, `block__element`, `block--modifier`, `block__element--modifier`; �
 
 ## Перевірки
 
-Скриншоти з видимою адресою сторінки (після деплою на GitHub Pages):
+- **W3C Validator:** 0 помилок і попереджень
 
-- W3C Validator: `docs/w3c-validator.png`
-- PageSpeed Insights, Mobile: `docs/pagespeed-mobile.png`
-- PageSpeed Insights, Desktop: `docs/pagespeed-desktop.png`
+![W3C Validator](docs/w3c-validator.png)
 
-Локальна перевірка збірки: Nu HTML Checker — 0 помилок; Lighthouse (Mobile / Desktop) — Performance 100, Accessibility 96, Best Practices 100, SEO 100.
+- **PageSpeed Insights — Mobile:** Performance 99, Accessibility 96, Best Practices 100, SEO 100
+
+![PageSpeed Insights Mobile](docs/pagespeed-mobile.png)
+
+- **PageSpeed Insights — Desktop:** Performance 100, Accessibility 96, Best Practices 100, SEO 100
+
+![PageSpeed Insights Desktop](docs/pagespeed-desktop.png)
