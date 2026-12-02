@@ -1,0 +1,38 @@
+section#contacts.section.contacts
+  .container
+    h2.section-title.contacts__title Contact us
+    .grid.contacts__grid
+      form.contacts__form(action='#', method='post')
+        .field
+          label.visually-hidden(for='contact-name') Name
+          input#contact-name.field__input(type='text', name='name', placeholder='Name', required, autocomplete='name')
+        .field
+          label.visually-hidden(for='contact-email') Email
+          input#contact-email.field__input(
+            type='email',
+            name='email',
+            placeholder='Email',
+            required,
+            autocomplete='email'
+          )
+        .field
+          label.visually-hidden(for='contact-message') Message
+          textarea#contact-message.field__textarea(name='message', placeholder='Message', required)
+        button.btn.contacts__send(type='submit') Send
+      dl.contacts__list
+        .contacts__item
+          dt.contacts__label Phone
+          dd.contacts__value
+            a(href=contact.phoneHref)= contact.phone
+        .contacts__item
+          dt.contacts__label Email
+          dd.contacts__value
+            a(href=`mailto:${contact.email}`)= contact.email
+        .contacts__item
+          dt.contacts__label Address
+          dd.contacts__value
+            address
+              each line, i in contact.address
+                if i
+                  br
+                = line

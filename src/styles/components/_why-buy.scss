@@ -1,0 +1,46 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .why-buy {
+    &__title {
+      grid-column: 1 / -1;
+
+      @include mq('md') {
+        grid-column: 1 / span 3;
+      }
+
+      @include mq('lg') {
+        grid-column: 1 / span 5;
+      }
+    }
+
+    &__body {
+      grid-column: 1 / -1;
+      margin-top: 32px;
+
+      @include mq('md') {
+        grid-column: 4 / span 3;
+        margin-top: 0;
+      }
+
+      @include mq('lg') {
+        grid-column: 6 / span 5;
+      }
+    }
+
+    &__list {
+      display: grid;
+      gap: 16px;
+    }
+
+    &__item {
+      font-weight: 700;
+      line-height: 22px;
+    }
+
+    &__text {
+      margin-top: 40px;
+      line-height: 27px;
+    }
+  }
+}

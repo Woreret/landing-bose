@@ -1,0 +1,34 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .section-title {
+    font-size: rem(32px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -1.5px;
+
+    @include mq('md') {
+      font-size: rem(40px);
+    }
+
+    @include mq('lg') {
+      font-size: rem(48px);
+    }
+
+    &--narrow {
+      margin-inline: auto;
+
+      @include mq('md') {
+        max-width: 392px;
+      }
+
+      @include mq('lg') {
+        max-width: 498px;
+      }
+    }
+  }
+
+  .page .section-title {
+    text-align: center;
+  }
+}

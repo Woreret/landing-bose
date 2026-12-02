@@ -1,0 +1,55 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .contacts {
+    &__grid {
+      margin-top: 48px;
+      row-gap: 48px;
+    }
+
+    &__form {
+      grid-column: 1 / -1;
+      display: grid;
+      gap: 16px;
+
+      @include mq('md') {
+        grid-column: 1 / span 3;
+      }
+
+      @include mq('lg') {
+        grid-column: 1 / span 5;
+      }
+    }
+
+    &__send {
+      margin-top: 16px;
+    }
+
+    &__list {
+      grid-column: 1 / -1;
+      display: grid;
+      align-content: start;
+      gap: 24px;
+
+      @include mq('md') {
+        grid-column: 4 / span 3;
+      }
+
+      @include mq('lg') {
+        grid-column: 8 / span 3;
+      }
+    }
+
+    &__label {
+      color: $color-contact-label;
+      font-size: rem(14px);
+      line-height: 20px;
+    }
+
+    &__value {
+      margin-top: 8px;
+      color: $color-contact-value;
+      line-height: 1.4;
+    }
+  }
+}
