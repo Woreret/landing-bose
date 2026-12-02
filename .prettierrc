@@ -1,0 +1,5 @@
+{
+  "singleQuote": true,
+  "plugins": ["@prettier/plugin-pug"],
+  "overrides": [{ "files": "*.pug", "options": { "printWidth": 120 } }]
+}

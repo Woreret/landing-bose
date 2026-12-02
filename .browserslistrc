@@ -1,0 +1,6 @@
+# Cascade layers (@layer): Chrome/Edge 99+, Firefox 97+, Safari/iOS 15.4+
+chrome >= 99
+edge >= 99
+firefox >= 97
+safari >= 15.4
+ios_saf >= 15.4
