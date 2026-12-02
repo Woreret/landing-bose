@@ -1,0 +1,31 @@
+@use 'sass:list';
+@use '../abstracts' as *;
+
+$bar-heights: 10, 20, 26, 44, 32, 64, 76, 44, 30, 22, 10;
+
+@layer components {
+  .sound-wave {
+    --k: 0.762;
+
+    display: flex;
+    align-items: center;
+    gap: calc(3px * var(--k));
+    height: calc(76px * var(--k));
+
+    @include mq('md') {
+      --k: 1;
+    }
+
+    &__bar {
+      width: calc(3px * var(--k));
+      border-radius: 2px;
+      background-color: var(--color-text);
+
+      @for $i from 1 through list.length($bar-heights) {
+        &:nth-child(#{$i}) {
+          height: calc(#{list.nth($bar-heights, $i)}px * var(--k));
+        }
+      }
+    }
+  }
+}

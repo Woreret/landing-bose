@@ -1,0 +1,12 @@
+section.hero
+  .hero__media
+    +picture('hero', 'Woman in silver Bose headphones against a bright sky', 'hero', {
+      cls: 'hero__img',
+      loading: 'eager',
+      fetchpriority: 'high',
+    })
+  .container.hero__container
+    .sound-wave(aria-hidden='true')
+      - for (let i = 0; i < 11; i++)
+        span.sound-wave__bar
+    h1.hero__title The world shades.#[br]Your music shines.

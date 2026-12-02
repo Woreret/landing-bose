@@ -1,0 +1,74 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 568px;
+    padding-bottom: 40px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f4f7fb 0%, #dfe8f3 100%);
+
+    @include mq('md') {
+      min-height: 992px;
+      padding-bottom: 64px;
+    }
+
+    @include mq('lg') {
+      min-height: 720px;
+    }
+
+    &__media {
+      position: absolute;
+      inset: 0;
+
+      picture {
+        height: 100%;
+      }
+    }
+
+    &__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 56% center;
+
+      @include mq('lg') {
+        object-position: center;
+      }
+    }
+
+    &__container {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+
+      @include mq('md') {
+        gap: 40px;
+      }
+
+      @include mq('lg') {
+        gap: 32px;
+      }
+    }
+
+    &__title {
+      font-size: rem(32px);
+      font-style: italic;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -1.5px;
+
+      @include mq('md') {
+        font-size: rem(40px);
+      }
+
+      @include mq('lg') {
+        font-size: rem(48px);
+      }
+    }
+  }
+}

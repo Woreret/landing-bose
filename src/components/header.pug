@@ -1,0 +1,13 @@
+header.header
+  .container.header__wrapper
+    a.header__logo-link(href='#top', aria-label='Bose home')
+      img.header__logo(src='/src/assets/images/logo.svg', alt='Bose', width='191', height='24')
+    .header__actions
+      a.header__phone(href=contact.phoneHref, aria-label=`Call ${contact.phone}`)
+        span.header__phone-number= contact.phone
+        +icon('phone', 'header__icon')
+      label.burger(for='menu-toggle')
+        span.visually-hidden Open or close menu
+        +icon('burger', 'burger__icon burger__icon--default')
+        +icon('burger-hover', 'burger__icon burger__icon--hover')
+        +icon('close', 'burger__icon burger__icon--close')

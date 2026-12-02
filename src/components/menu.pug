@@ -1,0 +1,8 @@
+aside.menu(aria-label='Menu')
+  .container.menu__inner
+    nav.menu__nav(aria-label='Main navigation')
+      each item in menuItems
+        a.menu__link(href=item.href)= item.label
+    .menu__cta
+      a.menu__phone(href=contact.phoneHref)= contact.phone
+      a.menu__call(href=contact.phoneHref) Call to order

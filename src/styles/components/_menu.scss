@@ -1,0 +1,76 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    padding-top: calc(var(--header-height) + 32px);
+    overflow-y: auto;
+    background-color: $color-menu-bg;
+
+    @include mq('md') {
+      padding-top: calc(var(--header-height) + 56px);
+    }
+
+    .menu-toggle:checked ~ & {
+      display: block;
+    }
+
+    &__nav {
+      display: grid;
+      gap: 32px;
+      width: fit-content;
+    }
+
+    &__link {
+      position: relative;
+      display: block;
+      font-size: rem(22px);
+      font-weight: 700;
+      line-height: 22px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 -9px;
+        height: 1px;
+        background-color: currentcolor;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      &:hover::after,
+      &:focus-visible::after {
+        opacity: 1;
+      }
+    }
+
+    &__cta {
+      display: grid;
+      justify-items: start;
+      gap: 16px;
+      margin-top: 40px;
+      padding-bottom: 40px;
+    }
+
+    &__phone {
+      font-size: rem(16px);
+      font-weight: 700;
+      line-height: 27px;
+    }
+
+    &__call {
+      padding-bottom: 8px;
+      border-bottom: 1px solid currentcolor;
+      font-size: rem(12px);
+      font-weight: 700;
+      line-height: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+  }
+}

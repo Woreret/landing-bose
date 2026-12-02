@@ -1,0 +1,56 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .burger {
+    position: relative;
+    display: block;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+
+    @include mq('md') {
+      width: 32px;
+      height: 32px;
+    }
+
+    &__icon {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+
+      &--hover,
+      &--close {
+        display: none;
+      }
+    }
+
+    &:hover &__icon--default {
+      display: none;
+    }
+
+    &:hover &__icon--hover {
+      display: block;
+    }
+  }
+
+  .menu-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+
+    &:checked ~ .header .burger__icon--default,
+    &:checked ~ .header .burger__icon--hover {
+      display: none;
+    }
+
+    &:checked ~ .header .burger__icon--close {
+      display: block;
+    }
+
+    &:focus-visible ~ .header .burger {
+      outline: 2px solid var(--color-text);
+      outline-offset: 4px;
+    }
+  }
+}

@@ -1,0 +1,86 @@
+@use '../abstracts' as *;
+
+@layer layout {
+  .header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 60;
+
+    &__wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--header-height);
+    }
+
+    &__logo-link {
+      display: block;
+    }
+
+    &__logo {
+      width: auto;
+      height: 16px;
+
+      @include mq('md') {
+        height: 24px;
+      }
+    }
+
+    &__actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+
+      @include mq('md') {
+        gap: 32px;
+      }
+    }
+
+    &__phone {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    &__phone-number {
+      display: none;
+      font-size: rem(14px);
+      line-height: 16px;
+      white-space: nowrap;
+
+      @media (hover: hover) and (width >= 1260px) {
+        display: block;
+        width: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition:
+          width 0.25s ease,
+          opacity 0.25s ease;
+
+        .header__phone:hover &,
+        .header__phone:focus-visible & {
+          width: 139px;
+          opacity: 1;
+        }
+      }
+    }
+
+    &__icon {
+      width: 24px;
+      height: 24px;
+
+      @include mq('md') {
+        width: 32px;
+        height: 32px;
+      }
+    }
+  }
+
+  .menu-toggle:checked ~ .header {
+    position: fixed;
+  }
+
+  .menu-toggle:checked ~ .header .header__phone {
+    display: none;
+  }
+}
